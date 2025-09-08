@@ -7,6 +7,7 @@ import Map from './pages/Map'
 import Settings from './pages/Settings'
 import Departments from './pages/Departments'
 import Reports from './pages/Reports'
+import ReportDetail from './pages/ReportDetail'
 import Analytics from './pages/Analytics'
 
 const App = () => {
@@ -19,6 +20,7 @@ const App = () => {
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/reports" element={<Reports />} />
+            <Route path="/reports/:id" element={<ReportDetail />} />
             <Route path="/map" element={<Map />} />
             <Route path="/departments" element={<Departments />} />
             <Route path="/analytics" element={<Analytics />} />
