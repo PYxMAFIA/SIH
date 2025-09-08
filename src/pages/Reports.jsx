@@ -165,7 +165,7 @@ export function Reports() {
                 <th className="text-left py-3 px-4 font-medium text-gray-700">Description</th>
                 <th className="text-left py-3 px-4 font-medium text-gray-700">Status</th>
                 <th className="text-left py-3 px-4 font-medium text-gray-700">Urgency</th>
-                <th className="text-left py-3 px-4 font-medium text-gray-700">Assigned To</th>
+                
                 <th className="text-left py-3 px-4 font-medium text-gray-700">Citizen</th>
                 <th className="text-left py-3 px-4 font-medium text-gray-700">Date</th>
                 <th className="text-left py-3 px-4 font-medium text-gray-700">Actions</th>
@@ -200,17 +200,7 @@ export function Reports() {
                   <td className="py-3 px-4">
                     <span className={`inline-block px-2 py-1 rounded text-xs font-semibold ${getUrgencyBadge(report.urgency)}`}>{report.urgency}</span>
                   </td>
-                  <td className="py-3 px-4 text-gray-700 flex items-center gap-1">
-                    <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                      />
-                    </svg>
-                    {report.assignedTo}
-                  </td>
+                  {/* Assigned column removed */}
                   <td className="py-3 px-4 text-gray-700">{report.citizen}</td>
                   <td className="py-3 px-4 text-gray-700 flex items-center gap-1">
                     <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -95,16 +95,7 @@ export default function ReportDetail() {
             <div className="text-xs text-gray-500 mt-1">{report.citizenPhone || ''}</div>
           </div>
 
-          <div className="bg-white rounded-lg p-4 shadow">
-            <h4 className="font-medium">Assignment</h4>
-            <div className="mt-2">
-              <select className="w-full border rounded px-3 py-2">
-                <option>John Smith - Roads</option>
-                <option>Field Inspector</option>
-              </select>
-              <button className="w-full mt-3 px-3 py-2 bg-green-600 text-white rounded">Update Assignment</button>
-            </div>
-          </div>
+          {/* Assignment UI removed */}
 
           <div className="bg-white rounded-lg p-4 shadow">
             <h4 className="font-medium">Progress Timeline</h4>

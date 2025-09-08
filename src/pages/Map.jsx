@@ -231,7 +231,7 @@ export default function MapView() {
                         <div className="text-sm mt-2">{r.description}</div>
                         <div className="text-xs text-gray-500 mt-3">Status: <span className="font-medium">{r.status}</span></div>
                         <div className="text-xs text-gray-500">Urgency: <span className="font-medium">{r.urgency}</span></div>
-                        {r.assignedTo && <div className="text-xs text-gray-500 mt-2">Assigned: {r.assignedTo}</div>}
+                        {/* assignedTo removed */}
                         {r.citizen && <div className="text-xs text-gray-500">Reported by: {r.citizen}</div>}
                       </div>
                     </Popup>

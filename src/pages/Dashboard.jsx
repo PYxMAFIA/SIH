@@ -130,7 +130,7 @@ export default function Dashboard() {
                     </div>
                     <div className="text-sm text-gray-600 mt-2">{r.location}</div>
                     <div className="text-xs text-gray-400 mt-2 flex items-center gap-3">
-                      <span className="flex items-center gap-1"> <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 00-3-3.87"/><path d="M4 21v-2a4 4 0 013-3.87"/></svg> {r.assignedTo || 'Unassigned'}</span>
+                      <span className="flex items-center gap-1"> <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 00-3-3.87"/><path d="M4 21v-2a4 4 0 013-3.87"/></svg> </span>
                       <span className="flex items-center gap-1"> <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="1.5"><path d="M21 10h-6"/><path d="M3 21V7a2 2 0 012-2h12a2 2 0 012 2v14"/></svg> {r.date}</span>
                     </div>
                   </div>
