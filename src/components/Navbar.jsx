@@ -1,4 +1,5 @@
 import { Search, Bell, User } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   return (
@@ -6,10 +7,7 @@ export default function Navbar() {
       <div className="flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center space-x-2">
-          <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-sm">HG</span>
-          </div>
-          <h1 className="text-xl font-semibold text-gray-900">HelloGov</h1>
+          <Link to={"/"}><img src="/logo1.jpg" alt="Logo" className="w-16 h-8 rounded-2xl"/></Link>
         </div>
 
         {/* Actions */}
