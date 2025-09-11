@@ -6,8 +6,11 @@ export default function Navbar() {
     <header className="bg-white border-b border-gray-200 px-6 py-3">
       <div className="flex items-center justify-between">
         {/* Logo */}
-        <div className="flex items-center space-x-2">
-          <Link to={"/"}><img src="/logo1.jpg" alt="Logo" className="w-16 h-8 rounded-2xl"/></Link>
+        <div className="flex items-center">
+          <Link to="/" className="flex items-center group" aria-label="Go to dashboard">
+            <img src="/hellogov.png" alt="Hello Gov Logo" className="w-10 h-10 rounded-xl object-contain" />
+            <span className="text-lg font-semibold tracking-wide text-gray-800 group-hover:text-gray-600">Hello Gov</span>
+          </Link>
         </div>
 
         {/* Actions */}

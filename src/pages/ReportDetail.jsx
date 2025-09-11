@@ -22,6 +22,7 @@ export default function ReportDetail() {
   // Local UI state (no backend): status and updates
   const [status, setStatus] = useState(report.status)
   const [updates, setUpdates] = useState(report.updates || [])
+  const [assignedStaff, setAssignedStaff] = useState('John Smith - Roads')
 
   // Build a friendly progress timeline from the report status and date
   const buildTimeline = (r) => {
@@ -128,6 +129,18 @@ export default function ReportDetail() {
     ])
   }
 
+  const handleUpdateAssignment = () => {
+    setUpdates((prev) => [
+      ...prev,
+      {
+        author: 'System',
+        role: 'Assignment',
+        text: `Assigned to ${assignedStaff}`,
+        date: new Date().toLocaleString(),
+      },
+    ])
+  }
+
   return (
     <main className="p-6">
       <div className="flex items-center gap-4 mb-6">
@@ -205,18 +218,41 @@ export default function ReportDetail() {
             <div className="text-xs text-gray-500 mt-1">{report.citizenPhone || ''}</div>
           </div>
 
-          {/* Assignment UI removed */}
+          {/* Assignment (local only, gov-style) */}
+          <div className="bg-white rounded-lg p-4 shadow">
+            <h4 className="font-medium">Assignment</h4>
+            <div className="text-sm text-gray-700 mt-2">Assigned Staff</div>
+            <div className="mt-2">
+              <select
+                value={assignedStaff}
+                onChange={(e) => setAssignedStaff(e.target.value)}
+                className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+              >
+                <option>John Smith - Roads</option>
+                <option>Priya Verma - Sanitation</option>
+                <option>Amit Kumar - Utilities</option>
+                <option>Neha Singh - Parks & Recreation</option>
+                <option>Rakesh Gupta - Roads & Infrastructure</option>
+              </select>
+            </div>
+            <button
+              onClick={handleUpdateAssignment}
+              className="mt-3 w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+            >
+              Update Assignment
+            </button>
+          </div>
 
           <div className="bg-white rounded-lg p-4 shadow">
             <h4 className="font-medium mb-2">Progress Timeline</h4>
             {/* Progress bar */}
-            <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+      <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
               <div
-                className="h-full bg-blue-600 rounded-full transition-all"
+        className="h-full bg-green-600 rounded-full transition-all"
                 style={{ width: `${timelinePercent}%` }}
               />
             </div>
-            <div className="text-sm text-gray-700 mt-2">{timelinePercent}% Complete</div>
+      <div className="text-sm text-gray-600 mt-2">{timelinePercent}% Complete</div>
 
             {/* Steps */}
             <div className="mt-4 space-y-4">
@@ -230,7 +266,12 @@ export default function ReportDetail() {
                     <Circle className="w-5 h-5 text-gray-400 mt-0.5" />
                   )}
                   <div>
-                    <div className="font-medium text-gray-900">{s.title}</div>
+                    <div className="font-medium text-gray-900 flex items-center gap-2">
+                      <span>{s.title}</span>
+                      {s.key === 'completed' && status !== 'Resolved' && (
+                        <span className="text-xs text-gray-500">Pending</span>
+                      )}
+                    </div>
                     <div className="text-xs text-gray-500">{formatDateTime(s.at)}</div>
                     <div className="text-sm text-gray-600 mt-1">{s.description}</div>
                   </div>
