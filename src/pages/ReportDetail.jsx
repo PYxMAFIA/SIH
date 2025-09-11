@@ -22,7 +22,8 @@ export default function ReportDetail() {
   // Local UI state (no backend): status and updates
   const [status, setStatus] = useState(report.status)
   const [updates, setUpdates] = useState(report.updates || [])
-  const [assignedStaff, setAssignedStaff] = useState('John Smith - Roads')
+  // Default assignment updated to Indian staff naming
+  const [assignedStaff, setAssignedStaff] = useState('Rajesh Kumar - Roads')
 
   // Build a friendly progress timeline from the report status and date
   const buildTimeline = (r) => {
@@ -228,7 +229,7 @@ export default function ReportDetail() {
                 onChange={(e) => setAssignedStaff(e.target.value)}
                 className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
               >
-                <option>John Smith - Roads</option>
+                <option>Rajesh Kumar - Roads</option>
                 <option>Priya Verma - Sanitation</option>
                 <option>Amit Kumar - Utilities</option>
                 <option>Neha Singh - Parks & Recreation</option>

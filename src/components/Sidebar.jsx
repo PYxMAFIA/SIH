@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { LayoutDashboard, FileText, Map, Building2, BarChart3, Settings } from "lucide-react";
 
-export default function Sidebar() {
+export default function Sidebar({ onNavigate }) {
   const linkClass =
     "flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100";
   const activeClass = "bg-blue-600 text-white hover:bg-blue-700";
@@ -13,6 +13,7 @@ export default function Sidebar() {
           to="/"
           end
           className={({ isActive }) => `${linkClass} ${isActive ? activeClass : ""}`}
+          onClick={onNavigate}
         >
           <LayoutDashboard className="w-5 h-5" />
           Dashboard
@@ -21,6 +22,7 @@ export default function Sidebar() {
         <NavLink
           to="/reports"
           className={({ isActive }) => `${linkClass} ${isActive ? activeClass : ""}`}
+          onClick={onNavigate}
         >
           <FileText className="w-5 h-5" />
           Reports
@@ -29,6 +31,7 @@ export default function Sidebar() {
         <NavLink
           to="/map"
           className={({ isActive }) => `${linkClass} ${isActive ? activeClass : ""}`}
+          onClick={onNavigate}
         >
           <Map className="w-5 h-5" />
           Map View
@@ -37,6 +40,7 @@ export default function Sidebar() {
         <NavLink
           to="/departments"
           className={({ isActive }) => `${linkClass} ${isActive ? activeClass : ""}`}
+          onClick={onNavigate}
         >
           <Building2 className="w-5 h-5" />
           Departments
@@ -45,6 +49,7 @@ export default function Sidebar() {
         <NavLink
           to="/analytics"
           className={({ isActive }) => `${linkClass} ${isActive ? activeClass : ""}`}
+          onClick={onNavigate}
         >
           <BarChart3 className="w-5 h-5" />
           Analytics
@@ -53,6 +58,7 @@ export default function Sidebar() {
         <NavLink
           to="/settings"
           className={({ isActive }) => `${linkClass} ${isActive ? activeClass : ""}`}
+          onClick={onNavigate}
         >
           <Settings className="w-5 h-5" />
           Settings

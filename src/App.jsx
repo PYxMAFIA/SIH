@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
@@ -11,12 +11,29 @@ import ReportDetail from './pages/ReportDetail'
 import Analytics from './pages/Analytics'
 
 const App = () => {
+  const [mobileOpen, setMobileOpen] = useState(false)
+
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar />
+      <Navbar onMenuToggle={() => setMobileOpen(o => !o)} />
       <div className="flex flex-1">
-        <Sidebar />
-  <main className="flex-1 bg-[#f9fafb]">
+        {/* Desktop sidebar */}
+        <div className="hidden md:block">
+          <Sidebar />
+        </div>
+        {/* Mobile sidebar overlay */}
+        {mobileOpen && (
+          <div className="md:hidden fixed inset-0 z-40 flex">
+            <div className="w-64 bg-white shadow-lg border-r border-gray-200 animate-slide-in">
+              <Sidebar onNavigate={() => setMobileOpen(false)} />
+            </div>
+            <div
+              className="flex-1 bg-black/30"
+              onClick={() => setMobileOpen(false)}
+            />
+          </div>
+        )}
+	<main className="flex-1 bg-[#f9fafb]">
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/reports" element={<Reports />} />
